@@ -30,6 +30,11 @@ export default {
       eyebrow: '运行日志',
       description: '实时查看工具输出，定位分析与下载过程中的问题。',
     },
+    settings: {
+      title: '设置',
+      eyebrow: '偏好设置',
+      description: '管理本地代理、下载偏好与软件更新。',
+    },
     about: {
       title: '关于',
       eyebrow: '项目说明',

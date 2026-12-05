@@ -18,6 +18,7 @@ const en: typeof zh = {
     quick: 'Quick download',
     format: 'Format download',
     combined: 'Combined audio and video download',
+    audio_mp3: 'MP3 audio download',
     subtitle: 'Subtitle download',
     thumbnail: 'Thumbnail download',
     description: 'Description download',

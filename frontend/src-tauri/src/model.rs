@@ -17,7 +17,10 @@ impl AppError {
     }
 
     pub fn with(code: &'static str, detail: impl Into<String>) -> Self {
-        Self { code, detail: Some(detail.into()) }
+        Self {
+            code,
+            detail: Some(detail.into()),
+        }
     }
 }
 
@@ -126,6 +129,7 @@ pub enum DownloadKind {
     Quick,
     Format,
     Combined,
+    AudioMp3,
     Subtitle,
     Thumbnail,
     Description,
@@ -226,7 +230,10 @@ pub fn download_args(
     args.extend(proxy_args(settings)?);
     if matches!(
         request.kind,
-        DownloadKind::Quick | DownloadKind::Format | DownloadKind::Combined
+        DownloadKind::Quick
+            | DownloadKind::Format
+            | DownloadKind::Combined
+            | DownloadKind::AudioMp3
     ) {
         args.extend([
             "--concurrent-fragments".into(),
@@ -261,6 +268,15 @@ pub fn download_args(
                 container.into(),
             ]);
         }
+        DownloadKind::AudioMp3 => args.extend([
+            "-f".into(),
+            "bestaudio/best".into(),
+            "-x".into(),
+            "--audio-format".into(),
+            "mp3".into(),
+            "--audio-quality".into(),
+            "0".into(),
+        ]),
         DownloadKind::Subtitle => args.extend([
             "--skip-download".into(),
             "--write-subs".into(),
@@ -358,6 +374,7 @@ mod tests {
                 DownloadKind::Quick,
                 DownloadKind::Format,
                 DownloadKind::Combined,
+                DownloadKind::AudioMp3,
             ] {
                 let args = download_args(&request(kind), &settings, "bin").unwrap();
                 assert!(args
@@ -366,6 +383,9 @@ mod tests {
                 assert!(args
                     .windows(2)
                     .any(|pair| pair == ["--fragment-retries", "10"]));
+                assert!(args
+                    .windows(2)
+                    .any(|pair| pair == ["--buffer-size", "256K"]));
                 assert!(args
                     .windows(2)
                     .any(|pair| pair == ["--progress-delta", "0.5"]));
@@ -392,6 +412,7 @@ mod tests {
                 .any(|s| s == "--concurrent-fragments"));
         }
     }
+
     #[test]
     fn local_proxy_urls_reject_nonlocal_hosts_credentials_and_options() {
         for value in [
@@ -435,6 +456,7 @@ mod tests {
             DownloadKind::Quick,
             DownloadKind::Format,
             DownloadKind::Combined,
+            DownloadKind::AudioMp3,
             DownloadKind::Subtitle,
             DownloadKind::Thumbnail,
             DownloadKind::Description,

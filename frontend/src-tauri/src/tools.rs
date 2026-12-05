@@ -221,9 +221,9 @@ fn client(settings: &crate::model::Settings) -> AppResult<reqwest::Client> {
         .connect_timeout(Duration::from_secs(30))
         .read_timeout(Duration::from_secs(60))
         .redirect(reqwest::redirect::Policy::custom(|attempt| {
-            if attempt.previous().len() >= 5 {
-                attempt.error(REDIRECT_REJECTED)
-            } else if validate_download_url(attempt.url().as_str()).is_err() {
+            if attempt.previous().len() >= 5
+                || validate_download_url(attempt.url().as_str()).is_err()
+            {
                 attempt.error(REDIRECT_REJECTED)
             } else {
                 attempt.follow()
@@ -677,8 +677,11 @@ fn replace_install(stage: &Path, target: &Path) -> AppResult<()> {
     if backup.exists() || legacy_backup.exists() {
         return Err(AppError::with(
             "tools.backupLeftover",
-            backup.exists().then(|| backup.display().to_string())
-                .unwrap_or_else(|| legacy_backup.display().to_string()),
+            if backup.exists() {
+                backup.display().to_string()
+            } else {
+                legacy_backup.display().to_string()
+            },
         ));
     }
     if target.exists() {
@@ -720,9 +723,7 @@ fn recover_backup(target: &Path) -> AppResult<()> {
     let backup = [parent.join(BACKUP_NAME), parent.join(LEGACY_BACKUP_NAME)]
         .into_iter()
         .find(|path| {
-            !target.exists()
-                && path.is_dir()
-                && FILE_NAMES.iter().all(|n| path.join(n).is_file())
+            !target.exists() && path.is_dir() && FILE_NAMES.iter().all(|n| path.join(n).is_file())
         });
     if let Some(backup) = backup {
         fs::rename(&backup, target)

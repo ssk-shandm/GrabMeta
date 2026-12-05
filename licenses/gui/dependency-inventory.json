@@ -1,11 +1,11 @@
 {
   "schemaVersion": 1,
-  "checkedAt": "2026-10-26T03:55:01.090Z",
+  "checkedAt": "2026-12-05T06:42:42.618Z",
   "target": "x86_64-pc-windows-msvc",
   "scope": "Installed npm runtime and build packages; Windows-filtered Cargo graph (conservative superset). Does not certify native SDK components or license compliance.",
   "lockfiles": {
-    "frontend/package-lock.json": "43f6f5f62701d4a4a9f65367eab3cf8a63b0b08bb7036a61920ebc9ef8d6033a",
-    "frontend/src-tauri/Cargo.lock": "8a70ade286ddff9a3e06f3bb958ce876e2adcffded1b6161e2774a465340cc52"
+    "frontend/package-lock.json": "947bcd0d48fd38c92ab330c2716e6e9a77f81c9ea7ab10625fdd782be37dc1a4",
+    "frontend/src-tauri/Cargo.lock": "e79dff326a9b733db30be35b244ae63a27d5b2d8fe290489eb0134d985ffa508"
   },
   "packages": [
     {

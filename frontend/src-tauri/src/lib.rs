@@ -66,12 +66,16 @@ fn migrate_legacy_settings(config: &Path, settings_file: &Path) {
     if settings_file.exists() {
         return;
     }
-    let Some(parent) = config.parent() else { return };
+    let Some(parent) = config.parent() else {
+        return;
+    };
     let legacy = parent.join(LEGACY_CONFIG_DIR).join("settings.json");
     if !legacy.is_file() {
         return;
     }
-    let Ok(bytes) = std::fs::read(&legacy) else { return };
+    let Ok(bytes) = std::fs::read(&legacy) else {
+        return;
+    };
     // Only carry over a file that still parses and validates.
     let Ok(settings) = serde_json::from_slice::<Settings>(&bytes) else {
         return;
@@ -107,9 +111,8 @@ fn get_settings(state: State<AppState>) -> AppResult<Settings> {
 #[tauri::command]
 fn save_settings(settings: Settings, state: State<AppState>) -> AppResult<Settings> {
     validate_settings(&settings)?;
-    std::fs::create_dir_all(&settings.download_path).map_err(|e| {
-        AppError::with("settings.directoryCreateFailed", e.to_string())
-    })?;
+    std::fs::create_dir_all(&settings.download_path)
+        .map_err(|e| AppError::with("settings.directoryCreateFailed", e.to_string()))?;
     let mut current = state
         .settings
         .lock()
@@ -155,7 +158,13 @@ async fn analyze_url(
         .map(str::to_string),
     );
     let (id, control) = state.tasks.reserve()?;
-    task_event(&app, id, "analyze", "running", AppError::new("task.analyzing"));
+    task_event(
+        &app,
+        id,
+        "analyze",
+        "running",
+        AppError::new("task.analyzing"),
+    );
     let result = execute(&app, &tools.ytdlp, &args, id, control, true)
         .await
         .and_then(|bytes| {
@@ -165,7 +174,13 @@ async fn analyze_url(
         });
     state.tasks.finish(id);
     match &result {
-        Ok(_) => task_event(&app, id, "analyze", "success", AppError::new("task.analyzed")),
+        Ok(_) => task_event(
+            &app,
+            id,
+            "analyze",
+            "success",
+            AppError::new("task.analyzed"),
+        ),
         Err(e) => {
             log_notice(&app, id, e.clone());
             let status = if e.code == "task.cancelled" {
@@ -196,7 +211,13 @@ fn launch(
         match result {
             Ok(_) => {
                 log_notice(&worker_app, id, AppError::with("log.completed", kind));
-                task_event(&worker_app, id, kind, "success", AppError::new("task.completed"));
+                task_event(
+                    &worker_app,
+                    id,
+                    kind,
+                    "success",
+                    AppError::new("task.completed"),
+                );
             }
             Err(e) => {
                 let status = if e.code == "task.cancelled" {
@@ -223,14 +244,14 @@ fn start_download(
         .lock()
         .map_err(|_| AppError::new("settings.lockUnavailable"))?
         .clone();
-    std::fs::create_dir_all(&settings.download_path).map_err(|e| {
-        AppError::with("settings.directoryCreateFailed", e.to_string())
-    })?;
+    std::fs::create_dir_all(&settings.download_path)
+        .map_err(|e| AppError::with("settings.directoryCreateFailed", e.to_string()))?;
     let args = model::download_args(&request, &settings, &tools.ffmpeg_dir.to_string_lossy())?;
     let kind = match request.kind {
         DownloadKind::Quick => "quick",
         DownloadKind::Format => "format",
         DownloadKind::Combined => "combined",
+        DownloadKind::AudioMp3 => "audio_mp3",
         DownloadKind::Subtitle => "subtitle",
         DownloadKind::Thumbnail => "thumbnail",
         DownloadKind::Description => "description",

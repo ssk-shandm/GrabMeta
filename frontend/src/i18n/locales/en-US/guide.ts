@@ -69,7 +69,7 @@ const messages: typeof zhCN = {
     },
     updates: {
       title: 'Check for software updates',
-      description: 'Click “Check and install update” to install the latest stable update manually, or turn on automatic checks in the settings above. The app restarts after a successful install, so finish current tasks first.',
+      description: 'On the “Settings” page, click “Check and install update” to install the latest stable update manually, or turn on automatic checks. The app restarts after a successful install, so finish current tasks first.',
     },
   },
 }

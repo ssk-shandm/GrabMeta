@@ -39,7 +39,7 @@ Tauri parameters use camelCase; Rust fields use snake_case, converted through Se
 | `list_supported_sites` | none | taskId; the list is written to the terminal |
 | `cancel_task` | `{ taskId }` | none; the final result is reported through task events |
 
-`request.kind` supports `quick`, `format`, `combined`, `subtitle`, `thumbnail` and `description`. Every download requires `url`; the other optional fields are `formatId`, `videoId`, `audioId`, `containerFormat` and `language`. Rust validates the required fields for each type.
+`request.kind` supports `quick`, `format`, `combined`, `audio_mp3`, `subtitle`, `thumbnail` and `description`. Every download requires `url`; the other optional fields are `formatId`, `videoId`, `audioId`, `containerFormat` and `language`. Rust validates the required fields for each type. `audio_mp3` requires only a URL, prefers a separate audio stream, and uses FFmpeg to produce MP3.
 
 Events:
 

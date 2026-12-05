@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
-  "checkedAt": "2026-10-26T03:55:05.860Z",
-  "inventorySha256": "983b703517a62f62b805828110ba8f204d3dc63658b4cfda97e826beef124379",
+  "checkedAt": "2026-12-05T06:44:00.000Z",
+  "inventorySha256": "9c11e64b1aa0995d09a878866f1047ab276516c635ab9772a004ad39a2f8a636",
   "sources": [
     {
       "id": "cargo:brotli@9.0.0",

@@ -103,7 +103,7 @@ const steps: GuideStep[] = [
   { key: 'logs', selector: 'a[href="#/page-four"]', path: '/page-four' },
   { key: 'copyLogs', selector: '[data-guide="copy-logs"]', path: '/page-four' },
   { key: 'tools', selector: '[data-guide="install-tools"]', path: '/about' },
-  { key: 'updates', selector: '[data-guide="check-updates"]', path: '/about' },
+  { key: 'updates', selector: '[data-guide="check-updates"]', path: '/settings' },
 ]
 const current = computed(() => steps[step.value]!)
 const currentTitle = computed(() => t(`guide.steps.${current.value.key}.title`))

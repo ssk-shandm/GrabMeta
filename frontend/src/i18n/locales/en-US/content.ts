@@ -48,6 +48,15 @@ const messages: typeof zh = {
     chooseVideoAudio: 'Choose a video and an audio track',
     started: 'DIY merge download started...',
   },
+  mp3: {
+    action: 'Download and convert to MP3',
+    title: 'MP3 conversion warning',
+    warning: 'MP3 is lossy. Converting an already compressed track such as AAC may reduce sound quality. To preserve the original quality, download the original audio track from Available Formats.',
+    transferNote: 'If the site does not offer a separate audio track, the video is downloaded before the audio is extracted.',
+    skipWarning: 'Do not show this warning again',
+    cancel: 'Cancel',
+    confirm: 'Continue conversion',
+  },
   list: {
     title: 'Available Formats',
     typeFilter: 'Type:',

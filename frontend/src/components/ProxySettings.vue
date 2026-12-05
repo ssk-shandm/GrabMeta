@@ -2,7 +2,7 @@
   <form class="proxy-settings" :aria-label="$t('common.proxy.formLabel')" @submit.prevent="save">
     <div class="proxy-heading">
       <div>
-        <h3>{{ $t('common.proxy.title') }}</h3>
+        <h2>{{ $t('common.proxy.title') }}</h2>
         <p>{{ $t('common.proxy.intro') }}</p>
       </div>
       <label class="proxy-toggle">
@@ -59,7 +59,7 @@ async function save() {
 <style scoped>
 .proxy-settings { margin-top: 24px; padding: 20px 18px; border: 1px solid var(--ui-border); border-radius: 14px; background: #fbfdff; }
 .proxy-heading { display: flex; align-items: flex-start; justify-content: space-between; gap: 24px; }
-.proxy-heading h3 { margin: 0; font-size: 14px; font-weight: 650; }
+.proxy-heading h2 { margin: 0; font-size: 14px; font-weight: 650; }
 .proxy-heading p, .proxy-help { margin: 7px 0 0; color: var(--ui-text-muted); font-size: 12px; line-height: 1.7; overflow-wrap: anywhere; }
 .proxy-toggle { display: flex; align-items: center; gap: 6px; flex-shrink: 0; font-size: 13px; cursor: pointer; }
 .proxy-toggle input { accent-color: var(--ui-accent); width: 16px; height: 16px; }

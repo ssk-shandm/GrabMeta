@@ -16,6 +16,7 @@ export default {
     quick: '快速下载',
     format: '指定格式下载',
     combined: '音视频组合下载',
+    audio_mp3: 'MP3 音频下载',
     subtitle: '字幕下载',
     thumbnail: '封面下载',
     description: '简介下载',

@@ -46,6 +46,15 @@ export default {
     chooseVideoAudio: '请选择视频和音频',
     started: 'DIY 合成下载已开始...',
   },
+  mp3: {
+    action: '下载并转换为 MP3',
+    title: 'MP3 转换警告',
+    warning: 'MP3 是有损格式。若原音轨已使用 AAC 等有损编码，再转换可能降低音质。如果只需原音质，请在「可用格式」中下载原始音轨。',
+    transferNote: '如果网站不提供独立音轨，会先下载视频，再提取音频。',
+    skipWarning: '以后不再显示此警告',
+    cancel: '取消',
+    confirm: '继续转换',
+  },
   list: {
     title: '可用格式',
     typeFilter: '类型筛选：',

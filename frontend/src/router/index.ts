@@ -4,6 +4,7 @@ import pagetwo from '@/pages/内容处理/MainIndex.vue'
 import PageThree from '@/pages/下载列表/MainIndex.vue'
 import PageFour from '@/pages/终端显示/MainIndex.vue'
 import AboutPage from '@/pages/关于/AboutPage.vue'
+import SettingsPage from '@/pages/设置/SettingsPage.vue'
 
 const router = createRouter({
   history: createWebHashHistory(import.meta.env.BASE_URL),
@@ -27,6 +28,11 @@ const router = createRouter({
       path: '/page-four',
       name: 'page-four',
       component: PageFour,
+    },
+    {
+      path: '/settings',
+      name: 'settings',
+      component: SettingsPage,
     },
     {
       path: '/about',

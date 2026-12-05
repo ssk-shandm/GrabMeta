@@ -2,6 +2,11 @@
 
 # Changelog
 
+## [2.4.0] — 2026-12-05
+
+- Added a Settings page alongside About and moved the proxy and automatic/manual update controls there.
+- Added Download and convert to MP3 below DIY Download. The confirmation explains lossy encoding and when a video download is needed. Dismiss the warning for future conversions in the dialog or re-enable it in Settings.
+
 ## [2.3.3] — 2026-10-26
 
 ### System requirements and documentation

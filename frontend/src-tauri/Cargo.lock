@@ -1417,7 +1417,7 @@ dependencies = [
 
 [[package]]
 name = "grabmeta"
-version = "2.3.3"
+version = "2.4.0"
 dependencies = [
  "reqwest 0.12.28",
  "semver",

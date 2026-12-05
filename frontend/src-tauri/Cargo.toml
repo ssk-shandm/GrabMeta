@@ -1,6 +1,6 @@
 [package]
 name = "grabmeta"
-version = "2.3.3"
+version = "2.4.0"
 description = "Vue and Tauri desktop interface for yt-dlp"
 authors = ["GrabMeta contributors"]
 edition = "2021"

@@ -478,8 +478,7 @@ mod tests {
             .header("Accept", "application/octet-stream")
             .send()
             .await;
-        let response =
-            result.unwrap_or_else(|error| panic!("{}", update_network_error(&error)));
+        let response = result.unwrap_or_else(|error| panic!("{}", update_network_error(&error)));
         assert!(response.status().is_success(), "{}", response.status());
         let expected_length = response.content_length();
         let mut response = response;
@@ -512,7 +511,10 @@ mod tests {
 
     #[test]
     fn update_urls_are_restricted_to_this_repository() {
-        assert!(validate_update_url("https://github.com/ssk-shandm/GrabMeta/releases/download/v2.0.2/app_x64-setup.exe").is_ok());
+        assert!(validate_update_url(
+            "https://github.com/ssk-shandm/GrabMeta/releases/download/v2.0.2/app_x64-setup.exe"
+        )
+        .is_ok());
         assert!(validate_update_url("https://github.com/ssk-shandm/GrabMeta/releases/download/v2.3.0/GrabMeta_2.3.0_x64-setup.exe").is_ok());
         for url in [
             "http://github.com/ssk-shandm/GrabMeta/releases/download/v2.0.2/app.exe",
@@ -618,7 +620,10 @@ mod tests {
     fn update_operations_are_serialized() {
         let state = UpdateState::default();
         let busy = state.begin().unwrap();
-        assert_eq!(state.begin().err().map(|error| error.code), Some("update.busy"));
+        assert_eq!(
+            state.begin().err().map(|error| error.code),
+            Some("update.busy")
+        );
         drop(busy);
         assert!(state.begin().is_ok());
     }

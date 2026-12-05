@@ -32,6 +32,11 @@ const messages: typeof common = {
       eyebrow: 'Run Logs',
       description: 'Watch tool output in real time to find problems during analysis and download.',
     },
+    settings: {
+      title: 'Settings',
+      eyebrow: 'Preferences',
+      description: 'Manage your local proxy, download preferences, and app updates.',
+    },
     about: {
       title: 'About',
       eyebrow: 'Project Info',

@@ -11,7 +11,7 @@
 
 ## Download and install
 
-On this page, under **Assets**, download `<installer file name>`, run the installer and follow the prompts to complete the installation. Existing users can also check for updates on the About page.
+On this page, under **Assets**, download `<installer file name>`, run the installer and follow the prompts to complete the installation. Existing users can also check for updates in Settings.
 
 On first launch, the installer guides you through downloading yt-dlp, FFmpeg and ffprobe and installing them to the local `bin/` folder. You do not need to install Python, Node.js or Rust separately. The full-build tools can be downloaded again from the About page.
 

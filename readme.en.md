@@ -26,9 +26,10 @@ Downloading and media merging are performed by the external **yt-dlp** and **FFm
 
 - Analyze a video link to view its cover, available video and audio formats, and the list of manual subtitles.
 - Download the best quality in one click, or choose a specific format and video/audio combination, with MP4 / MKV / WebM as the container.
+- Under Custom Options → DIY Download, download and convert a video link's audio to MP3. The app prefers a separate audio track and extracts it from the video if necessary. Settings lets you turn the pre-conversion quality warning off or back on.
 - Download covers, descriptions, and subtitles in a chosen language, and view tool output and download progress in the terminal.
 - Choose the download folder with a native dialog. The folder and retry count settings are saved.
-- Under "About → Settings", configure an HTTP or SOCKS5 proxy provided by a local VPN client. Only localhost and loopback addresses are accepted. The application does not install or start a VPN.
+- In the sidebar's Settings page, configure an HTTP or SOCKS5 proxy provided by a local VPN client. Only localhost and loopback addresses are accepted. The application does not install or start a VPN.
 - View the task list for the current session, cancel tasks, and receive failure notices. On normal exit, download process trees are cleaned up automatically.
 - Windows x64 NSIS installer. On first launch, choose the basic or full set of tools; they are installed automatically into the local `bin/` folder, so Python, Node.js, and Rust do not need to be installed separately. After choosing the basic set, you can upgrade to the full set from the About page.
 - The desktop application can check GitHub Releases for updates. When a new version is found, the matching `*-setup.exe` is downloaded and started. Installation is postponed while a task is running.
@@ -59,7 +60,7 @@ To preview the interface only, run `npm run dev`. A regular browser has no Tauri
 
 Automatic updates are only available in the Tauri desktop application. Browser previews, development builds, and portable builds never attempt to replace the running program. The application reads the project's GitHub Releases API directly, compares stable version numbers, and looks for a Windows NSIS installer whose file name ends with `-setup.exe`.
 
-- The About page can check for and install updates manually. The automatic check at startup can be turned off in Settings.
+- In Settings, check for and install updates manually or turn off automatic checks at startup.
 - Installation does not start while a download or parsing task is running; it continues after the task finishes. Download progress is displayed.
 - The downloader uses the system's trusted root certificates and the Windows system proxy, and keeps HTTPS certificate verification enabled. When a download fails, the message shows the underlying certificate, connection, or timeout reason.
 - Update links only accept HTTPS GitHub Release assets. After the installer starts, the application exits, and NSIS completes the overwrite installation and relaunches the application.

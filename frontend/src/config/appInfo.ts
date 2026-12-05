@@ -39,6 +39,13 @@ export const APP_PAGES = [
     icon: 'terminal',
   },
   {
+    path: '/settings',
+    titleKey: 'common.pages.settings.title',
+    eyebrowKey: 'common.pages.settings.eyebrow',
+    descriptionKey: 'common.pages.settings.description',
+    icon: 'settings',
+  },
+  {
     path: '/about',
     titleKey: 'common.pages.about.title',
     eyebrowKey: 'common.pages.about.eyebrow',

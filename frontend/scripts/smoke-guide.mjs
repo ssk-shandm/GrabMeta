@@ -75,7 +75,7 @@ try {
     ['查看详细日志', 'a[href="#/page-four"]', '/page-four'],
     ['复制日志排查问题', '[data-guide="copy-logs"]', '/page-four'],
     ['安装下载工具', '[data-guide="install-tools"]', '/about'],
-    ['检查软件更新', '[data-guide="check-updates"]', '/about'],
+    ['检查软件更新', '[data-guide="check-updates"]', '/settings'],
   ]
   async function assertSpotlight(selector) {
     await page.waitForFunction((selector) => {

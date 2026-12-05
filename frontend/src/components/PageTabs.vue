@@ -32,16 +32,16 @@
         <IconQuestionCircle class="nav-icon" aria-hidden="true" /><span>{{ $t('common.beginnerGuide') }}</span>
       </button>
       <RouterLink
-        to="/about"
+        v-for="page in footerPages"
+        :key="page.path"
+        :to="page.path"
         class="nav-item"
-        :title="$t('common.pages.about.title')"
+        :title="$t(page.titleKey)"
         active-class=""
         exact-active-class="is-active"
       >
-        <IconInfoCircle
-          class="nav-icon"
-          aria-hidden="true"
-        /><span>{{ $t('common.pages.about.title') }}</span>
+        <component :is="icons[page.icon]" class="nav-icon" aria-hidden="true" />
+        <span>{{ $t(page.titleKey) }}</span>
       </RouterLink>
       <button
         type="button"
@@ -57,7 +57,7 @@
 <script lang="ts" setup>
 import { computed } from 'vue'
 import { RouterLink } from 'vue-router'
-import { IconImage, IconVideoCamera, IconDownload, IconCode, IconInfoCircle, IconQuestionCircle, IconLanguage } from '@arco-design/web-vue/es/icon'
+import { IconImage, IconVideoCamera, IconDownload, IconCode, IconInfoCircle, IconQuestionCircle, IconLanguage, IconSettings } from '@arco-design/web-vue/es/icon'
 import { APP_PAGES } from '@/config/appInfo'
 import { i18n, setLocale } from '@/i18n'
 import { useTaskStore } from '@/stores/taskStore'
@@ -67,8 +67,10 @@ const icons = {
   download: IconDownload,
   terminal: IconCode,
   info: IconInfoCircle,
+  settings: IconSettings,
 }
-const workspacePages = APP_PAGES.filter((page) => page.path !== '/about')
+const footerPages = APP_PAGES.filter((page) => page.path === '/settings' || page.path === '/about')
+const workspacePages = APP_PAGES.filter((page) => page.path !== '/settings' && page.path !== '/about')
 const tasks = useTaskStore()
 const runningCount = computed(() => tasks.tasks.filter((task) => task.status === 'running').length)
 function openGuide() {

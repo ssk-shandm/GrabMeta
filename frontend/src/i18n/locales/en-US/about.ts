@@ -12,20 +12,6 @@ const messages: typeof zhCN = {
   smartScreenNotice: 'WebView2 uses Microsoft Defender SmartScreen, which may collect information and send it to Microsoft. Microsoft’s separate terms and privacy notice are included in the installer notice.',
   guiLicenses: 'GUI copyright notices, source code, and WebView2 terms',
   openFallbackError: 'Could not open the link. Please try again later.',
-  eyebrowPreferences: 'Preferences',
-  settings: 'Settings',
-  autoUpdate: {
-    title: 'Automatic update checks',
-    description: 'On startup, check the project’s GitHub Releases. When a new stable release is found, it is downloaded and installed automatically. Installation is postponed while tasks are running.',
-    switchLabel: 'Turn on automatic update checks for the project',
-  },
-  manualUpdate: {
-    title: 'Manual update',
-    description: 'Check for and install the latest stable release manually, even if automatic updates are off. The app restarts after installation.',
-    action: 'Check and install update',
-    busy: 'Update in progress…',
-  },
-  updateProgress: 'Update download progress',
   eyebrowTools: 'Third-party tools',
   downloadTools: 'Download tools',
   toolProfile: {

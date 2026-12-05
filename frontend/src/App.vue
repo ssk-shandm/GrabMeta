@@ -13,7 +13,7 @@
             <p>{{ $t(currentPage.descriptionKey) }}</p>
           </div>
         </header>
-        <aside v-if="updater.message && route.path !== '/about'" class="update-notice" role="status" aria-live="polite">
+        <aside v-if="updater.message && route.path !== '/settings'" class="update-notice" role="status" aria-live="polite">
           <span>{{ updater.message }}<template v-if="updater.phase === 'downloading' && updater.progress !== null"> {{ updater.progress }}%</template></span>
         </aside>
         <aside v-if="!toolManager.checking && toolManager.status && !toolManager.status.installed && !toolManager.visible" class="update-notice" role="status">

@@ -4,21 +4,25 @@
 
 This page records automated checks, local verification results from each run, and the items currently outside the verification scope. **Passing automated checks does not mean that installation, network, site, or release review has passed.** Every item that is not covered is listed under [System requirement and out-of-scope items](#system-requirement-and-out-of-scope-items).
 
-## Current status (2026-10-26, v2.3.3)
+## Current status (2026-12-05, v2.4.0)
 
-The current version is **2.3.3**, and the minimum supported systems are Windows 10 / 11. The table below shows the results of the most recent run.
+The current version is **2.4.0**, and the minimum supported systems are Windows 10 / 11. The table below shows the results of the most recent run.
 
 | Check | Result |
 | --- | --- |
-| `npm test` | 55 / 55 passed |
+| `npm test` | 56 / 56 passed |
 | `npm run build` | Passed |
 | `npm run lint:check` | Passed |
 | `npm run test:ui` | Passed |
+| `npm run test:guide` | Passed |
 | `npm run licenses:inventory` | 548 packages, 0 unresolved |
 | `npm run licenses:check` | Passed |
 | `npm run licenses:release` | Passed (release items cleared) |
+| `cargo fmt -- --check` | Passed |
+| `npm run test:rust` | 46 passed, 1 network smoke test ignored by default |
+| `cargo clippy` | Passed |
 
-For the most recent Rust and desktop smoke-test records, see [2026-10-08](#2026-10-08-update-chain-download-optimization-and-isolated-installation). They were not re-run this time.
+For the most recent desktop smoke-test record (`npm run test:desktop`), see [2026-10-08](#2026-10-08-update-chain-download-optimization-and-isolated-installation). It was not re-run this time.
 
 ## Automated commands
 
@@ -126,7 +130,7 @@ The maintainer verified the following items one by one on a local machine (2026-
 - [x] The NSIS installer works normally for a standard user: installation, overwrite install, and uninstall. The retention policy for the download directory and settings data is as expected.
 - [x] The installed version completed the online bootstrapper flow and first launch on Windows 10 / 11 with WebView2 present (see the minimum system requirement below).
 - [x] Launch the installed GUI from a non-development path and confirm that first run prompts the tool installation; after installation, the three tools load from the `bin/` directory under the main program directory.
-- [x] On an installed version, manually check for updates in the About page: when a new Release exists, its version is shown; download and launch `*-setup.exe`, after which the app exits.
+- [x] Manually check for updates in the installed app (now in Settings): when a new Release exists, its version is shown; download and launch `*-setup.exe`, after which the app exits.
 - [x] With automatic updates off, launching the app does not download anything; manual checks still work; with active tasks, an update enters the waiting state and is installed only once after the tasks finish.
 - [x] When `*-setup.exe` is missing, the app is a development or portable build, the GitHub API fails, or the download is incomplete, the UI shows an error and does not replace the current program.
 

@@ -26,7 +26,7 @@ export interface VideoMetadata {
 export interface Settings { downloadPath: string; retryTimes: string; concurrentFragments: number; proxyEnabled: boolean; proxyUrl: string }
 export interface DownloadRequest {
   url: string
-  kind: 'quick' | 'format' | 'combined' | 'subtitle' | 'thumbnail' | 'description'
+  kind: 'quick' | 'format' | 'combined' | 'audio_mp3' | 'subtitle' | 'thumbnail' | 'description'
   formatId?: string
   videoId?: string
   audioId?: string

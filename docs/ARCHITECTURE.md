@@ -39,7 +39,7 @@ Tauri 参数使用 camelCase；Rust 字段使用 snake_case，通过 Serde 转�
 | `list_supported_sites` | 无 | taskId；列表输出到终端 |
 | `cancel_task` | `{ taskId }` | 无；最终结果通过任务事件反馈 |
 
-`request.kind` 支持 `quick`、`format`、`combined`、`subtitle`、`thumbnail`、`description`。所有下载必需 `url`；其余可选字段为 `formatId`、`videoId`、`audioId`、`containerFormat`、`language`。Rust 根据类型验证必需字段。
+`request.kind` 支持 `quick`、`format`、`combined`、`audio_mp3`、`subtitle`、`thumbnail`、`description`。所有下载必需 `url`；其余可选字段为 `formatId`、`videoId`、`audioId`、`containerFormat`、`language`。Rust 根据类型验证必需字段。`audio_mp3` 只需链接，优先获取独立音轨并通过 FFmpeg 输出 MP3。
 
 事件：
 

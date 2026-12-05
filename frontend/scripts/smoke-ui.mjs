@@ -75,16 +75,6 @@ try {
   assert.equal(await page.locator('.about-footer').count(), 0)
   assert.equal(await page.locator('.about-page img').count(), 0)
   assert.deepEqual(await page.locator('.about-list dt').allTextContents(), ['版本号', '版权', '许可证', '项目仓库'])
-  assert.equal(await page.locator('.about-section').count(), 3)
-  assert.equal(await page.getByLabel('启用本地 VPN / 代理', { exact: true }).isChecked(), false)
-  assert.equal(await page.getByLabel('本地代理地址', { exact: true }).isDisabled(), true)
-  await page.getByLabel('启用本地 VPN / 代理', { exact: true }).check()
-  await page.getByLabel('本地代理地址', { exact: true }).fill('socks5://127.0.0.1:1080')
-  await page.getByRole('button', { name: '保存代理设置', exact: true }).click()
-  await page.locator('.proxy-feedback').waitFor()
-  assert.match(await page.locator('.proxy-feedback').innerText(), /浏览器预览不能保存/)
-  assert.equal(await page.getByRole('button', { name: '保存代理设置', exact: true }).isEnabled(), true)
-  assert.deepEqual(await page.locator('.about-section h2').allTextContents(), ['项目基本信息', '设置', '下载工具'])
   await page.locator('[data-guide="install-tools"]').click()
   const toolDialog = page.getByRole('dialog', { name: '准备你的下载工具', exact: true })
   await toolDialog.waitFor()
@@ -95,6 +85,16 @@ try {
   assert.match(await toolDialog.getByRole('alert').innerText(), /浏览器预览不能下载安装工具/)
   await toolDialog.getByRole('button', { name: '稍后安装', exact: true }).click()
   await toolDialog.waitFor({ state: 'hidden' })
+  await page.locator('a.nav-item[title="设置"]').click()
+  await page.locator('.settings-page').waitFor()
+  assert.equal(await page.getByLabel('启用本地 VPN / 代理', { exact: true }).isChecked(), false)
+  assert.equal(await page.getByLabel('本地代理地址', { exact: true }).isDisabled(), true)
+  await page.getByLabel('启用本地 VPN / 代理', { exact: true }).check()
+  await page.getByLabel('本地代理地址', { exact: true }).fill('socks5://127.0.0.1:1080')
+  await page.getByRole('button', { name: '保存代理设置', exact: true }).click()
+  await page.locator('.proxy-feedback').waitFor()
+  assert.match(await page.locator('.proxy-feedback').innerText(), /浏览器预览不能保存/)
+  assert.equal(await page.getByRole('button', { name: '保存代理设置', exact: true }).isEnabled(), true)
   assert.equal(await page.locator('.switch-control input').isChecked(), true)
   await page.locator('.switch-control input').uncheck()
   assert.equal(await page.locator('.switch-control input').isChecked(), false)
@@ -106,14 +106,16 @@ try {
   assert.equal(await page.locator('.switch-control input').isChecked(), false)
   await page.locator('.switch-control input').check()
   const savedSettingsPage = await page.context().newPage()
-  await savedSettingsPage.goto(`${baseUrl}/#/about`)
-  await savedSettingsPage.locator('.about-page').waitFor()
+  await savedSettingsPage.goto(`${baseUrl}/#/settings`)
+  await savedSettingsPage.locator('.settings-page').waitFor()
   assert.equal(await savedSettingsPage.locator('.switch-control input').isChecked(), true)
   await savedSettingsPage.close()
   await page.getByRole('button', { name: '检查并安装更新', exact: true }).click()
   await page.locator('.update-status').waitFor()
   assert.match(await page.locator('.update-status').innerText(), /浏览器界面预览不支持安装更新/)
   assert.equal(await page.getByRole('button', { name: '检查并安装更新', exact: true }).isEnabled(), true)
+  await page.locator('a.nav-item[title="关于"]').click()
+  await page.locator('.about-page').waitFor()
   assert.match(await page.locator('.about-list').innerText(), /版本号[\s\S]*版权[\s\S]*许可证[\s\S]*项目仓库/)
   assert.match(await page.locator('.about-list').innerText(), /Copyright © 2025 ssk-shandm/)
   await page.evaluate(() => {
@@ -216,7 +218,7 @@ try {
     { width: 640, height: 800 },
   ]) {
     await page.setViewportSize(viewport)
-    for (const title of ['图片链接', '内容处理', '下载列表', '终端显示', '关于']) {
+    for (const title of ['图片链接', '内容处理', '下载列表', '终端显示', '设置', '关于']) {
       await page.locator(`a.nav-item[title="${title}"]`).click()
       await page.getByRole('heading', { name: title, exact: true, level: 1 }).waitFor()
       await wait(100)
@@ -251,7 +253,7 @@ try {
   }
   assert.deepEqual(errors, [], 'Unexpected runtime errors / Vue warnings')
   console.log(
-    'UI smoke test passed: simplified navigation/about, persisted settings switch, tool profile dialog/browser guard, empty/loading/error previews, retained state, external links, reduced motion, task badge and all routes at 1280/960/640px.',
+    'UI smoke test passed: navigation, settings, tools, previews, external links, reduced motion, task badge and all routes at 1280/960/640px.',
   )
   console.log('Screenshots: ' + artifactDir)
 } finally {
